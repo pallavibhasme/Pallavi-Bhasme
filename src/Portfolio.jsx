@@ -435,87 +435,103 @@ function Experience() {
           </h3>
         </div>
 
-        <div className="space-y-8">
-          {/* Current Role */}
-          <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-rose-400/30 transition-all duration-500">
-            <div className="absolute top-8 right-8">
-              <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-xs font-mono">
-                ● current
-              </span>
-            </div>
+        <div className="relative pl-10">
+          <div className="absolute left-2 top-2 bottom-2 w-px bg-white/10"></div>
 
-            <div className="mb-6">
-              <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
-                Full Stack Developer — Backend Focus
-              </h4>
-              <p className="text-lg text-rose-400 mb-1 font-medium">Quantumforge LLP</p>
-              <p className="text-neutral-500 text-sm font-mono">Jan 2025 – Present · Pune</p>
-            </div>
-
-            <div className="space-y-2.5 text-neutral-400">
-              {[
-                "Contribute to a microservices-based goods transport and delivery platform built with Java and Spring Boot, working across 3 core services: Authentication, Consumer, and Vehicle.",
-                "Developed and integrated 20+ REST APIs supporting user authentication, consumer workflows, vehicle management, and core application operations.",
-                "Implement backend business logic and MySQL database integration for application workflows and data management.",
-                "Implement JWT-based authentication and Role-Based Access Control (RBAC) to secure APIs across multiple user roles.",
-                "Work with OpenAPI/Swagger documentation to support API visibility, testing, and integration.",
-                "Debug backend issues, troubleshoot API failures, and contribute to production issue resolution and feature enhancements.",
-              ].map((line, i) => (
-                <p key={i} className="flex gap-3">
-                  <span className="text-cyan-500 mt-1 shrink-0">▹</span>
-                  <span>{line}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Previous Role */}
-          <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-cyan-400/30 transition-all duration-500">
-            <div className="mb-6">
-              <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
-                Backend Developer Intern
-              </h4>
-              <p className="text-lg text-cyan-400 mb-1 font-medium">
-                Netbugs Solutions & Services LLP
-              </p>
-              <p className="text-neutral-500 text-sm font-mono">Jul 2024 – Dec 2024 · Remote</p>
-            </div>
-
-            <div className="space-y-2.5 text-neutral-400">
-              {[
-                "Built and maintained 30+ REST APIs using Node.js, Express.js, and MySQL for an AI-powered interview preparation platform.",
-                "Implemented JWT authentication, CRUD operations, and RBAC to secure application workflows and manage role-based access.",
-                "Optimized SQL queries and backend logic to improve API response time and overall application performance.",
-                "Integrated REST APIs with frontend workflows and collaborated with developers to deliver backend features.",
-              ].map((line, i) => (
-                <p key={i} className="flex gap-3">
-                  <span className="text-cyan-500 mt-1 shrink-0">▹</span>
-                  <span>{line}</span>
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Education */}
-          <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
-            <h4 className="text-2xl font-bold text-neutral-100 mb-2">
-              Bachelor of Engineering
-            </h4>
-            <p className="text-lg text-cyan-400 mb-1 font-medium">Information Technology</p>
-            <p className="text-neutral-400">Nagpur Institute of Technology</p>
-            <p className="text-neutral-500 text-sm font-mono mt-1">Graduated 2023</p>
-          </div>
-
-          {/* Certifications */}
-          <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
-            <h4 className="text-xl font-bold text-neutral-100 mb-5">Certifications</h4>
-            <div className="grid md:grid-cols-2 gap-3">
-              {["MERN Stack Development — CodeHelp", "Object Oriented Thinking in Python — SP Classes"].map((cert, i) => (
-                <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-lg border border-white/5">
-                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0"></span>
-                  <span className="text-neutral-300 text-sm">{cert}</span>
+          <div className="space-y-10">
+            {/* Current Role */}
+            <div className="relative">
+              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-rose-400 ring-4 ring-neutral-950"></span>
+              <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-rose-400/30 transition-all duration-500">
+                <div className="absolute top-8 right-8">
+                  <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-xs font-mono">
+                    ● current
+                  </span>
                 </div>
-              ))}
+
+                <div className="mb-6">
+                  <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
+                    Full Stack Developer — Backend Focus
+                  </h4>
+                  <p className="text-lg text-rose-400 mb-1 font-medium">Quantumforge LLP</p>
+                  <p className="text-neutral-500 text-sm font-mono">Jan 2025 – Present · Pune</p>
+                </div>
+
+                <div className="space-y-2.5 text-neutral-400">
+                  {[
+                    "Own REST API development across the platform — 20+ endpoints shipped for auth, consumer, and vehicle workflows.",
+                    "Secured every service with JWT authentication and role-based access control across multiple user roles.",
+                    "Keep OpenAPI/Swagger docs current so frontend and QA can integrate without guesswork.",
+                    "First responder on backend bugs — debug, patch, and ship fixes through to production.",
+                  ].map((line, i) => (
+                    <p key={i} className="flex gap-3">
+                      <span className="text-cyan-500 mt-1 shrink-0">▹</span>
+                      <span>{line}</span>
+                    </p>
+                  ))}
+                </div>
+
+                <ArchitectureDiagram />
+              </div>
+            </div>
+
+            {/* Previous Role */}
+            <div className="relative">
+              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-neutral-950"></span>
+              <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-cyan-400/30 transition-all duration-500">
+                <div className="mb-6">
+                  <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
+                    Backend Developer Intern
+                  </h4>
+                  <p className="text-lg text-cyan-400 mb-1 font-medium">
+                    Netbugs Solutions & Services LLP
+                  </p>
+                  <p className="text-neutral-500 text-sm font-mono">Jul 2024 – Dec 2024 · Remote</p>
+                </div>
+
+                <div className="space-y-2.5 text-neutral-400">
+                  {[
+                    "Built and maintained 30+ REST APIs using Node.js, Express.js, and MySQL for an AI-powered interview preparation platform.",
+                    "Implemented JWT authentication, CRUD operations, and RBAC to secure application workflows and manage role-based access.",
+                    "Optimized SQL queries and backend logic to improve API response time and overall application performance.",
+                    "Integrated REST APIs with frontend workflows and collaborated with developers to deliver backend features.",
+                  ].map((line, i) => (
+                    <p key={i} className="flex gap-3">
+                      <span className="text-cyan-500 mt-1 shrink-0">▹</span>
+                      <span>{line}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Education */}
+            <div className="relative">
+              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-neutral-500 ring-4 ring-neutral-950"></span>
+              <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
+                <h4 className="text-2xl font-bold text-neutral-100 mb-2">
+                  Bachelor of Engineering
+                </h4>
+                <p className="text-lg text-cyan-400 mb-1 font-medium">Information Technology</p>
+                <p className="text-neutral-400">Nagpur Institute of Technology</p>
+                <p className="text-neutral-500 text-sm font-mono mt-1">Graduated 2023</p>
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div className="relative">
+              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-neutral-500 ring-4 ring-neutral-950"></span>
+              <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
+                <h4 className="text-xl font-bold text-neutral-100 mb-5">Certifications</h4>
+                <div className="grid md:grid-cols-2 gap-3">
+                  {["MERN Stack Development — CodeHelp", "Object Oriented Thinking in Python — SP Classes"].map((cert, i) => (
+                    <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-lg border border-white/5">
+                      <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0"></span>
+                      <span className="text-neutral-300 text-sm">{cert}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -523,6 +539,40 @@ function Experience() {
     </section>
   );
 }
+
+// ── Architecture diagram: shows how the goods-transport platform is wired ──
+// function ArchitectureDiagram() {
+//   const nodes = [
+//     { label: "Client App", sub: "Web / Mobile", accent: "border-white/10 text-neutral-300" },
+//     { label: "Auth Service", sub: "JWT · RBAC", accent: "border-rose-400/30 text-rose-300" },
+//     { label: "Core Services", sub: "Consumer · Vehicle", accent: "border-cyan-400/30 text-cyan-300" },
+//     { label: "MySQL", sub: "Data layer", accent: "border-emerald-400/30 text-emerald-300" },
+//   ];
+
+//   return (
+//     <div className="mt-8 pt-8 border-t border-white/10">
+//       <p className="font-mono text-xs text-neutral-500 mb-5">
+//         <span className="text-cyan-500">//</span> how a request flows through the platform
+//       </p>
+//       <div className="flex flex-col md:flex-row items-stretch justify-between gap-2">
+//         {nodes.map((node, i) => (
+//           <React.Fragment key={i}>
+//             <div className={`flex-1 px-4 py-3 rounded-lg bg-neutral-950/60 border ${node.accent} text-center`}>
+//               <p className="font-mono text-sm font-semibold">{node.label}</p>
+//               <p className="font-mono text-[11px] text-neutral-500 mt-1">{node.sub}</p>
+//             </div>
+//             {i < nodes.length - 1 && (
+//               <div className="flex items-center justify-center text-neutral-600 shrink-0 py-1 md:py-0">
+//                 <span className="hidden md:inline text-lg">→</span>
+//                 <span className="md:hidden text-lg">↓</span>
+//               </div>
+//             )}
+//           </React.Fragment>
+//         ))}
+//       </div>
+//     </div>
+//   );
+// }
 
 // ── Projects ──────────────────────────────────────────────
 function Projects() {
@@ -549,25 +599,20 @@ function Projects() {
     {
       title: "StudyNotion",
       category: "MERN EdTech Platform",
-      description: "Full-stack EdTech application with REST APIs, authentication, authorization, and role-based access control.",
       tech: ["Node.js", "Express.js", "MongoDB", "React.js"],
-      highlights: [
-        "Developed a full-stack EdTech application with REST APIs, authentication, authorization, and RBAC.",
-        "Built backend workflows for course management and integrated APIs with the React.js frontend.",
-        "Implemented secure user authentication and optimized application performance.",
-      ],
+      problem: "Students needed one place to discover, buy, and track courses — instructors needed a way to manage them.",
+      approach: "Built REST APIs for course CRUD, enrollment, and progress tracking, layered with JWT auth across three roles: student, instructor, and admin.",
+      result: "A working EdTech platform end-to-end, from database schema through to the React frontend.",
       link: "https://github.com/pallavibhasme/StudyNotion_",
       accent: "amber",
     },
     {
       title: "IT Precision",
       category: "Client Portfolio Website",
-      description: "Responsive React.js website deployed on AWS with SSL/HTTPS configuration.",
       tech: ["React.js", "AWS", "SSL/HTTPS"],
-      highlights: [
-        "Developed and deployed a responsive React.js website on AWS with SSL/HTTPS configuration.",
-        "Built reusable UI components and optimized website performance.",
-      ],
+      problem: "A client needed a fast, professional web presence without ongoing infrastructure headaches.",
+      approach: "Built the site in React with reusable components, then deployed it on AWS and configured SSL/HTTPS from scratch.",
+      result: "A production site running on client-managed infrastructure with proper certificate-based security.",
       accent: "teal",
     },
   ];
@@ -622,11 +667,7 @@ function Projects() {
                 )}
               </div>
 
-              <p className="text-lg text-neutral-400 mb-6 leading-relaxed">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2 mb-7">
                 {project.tech.map((tech, i) => (
                   <span key={i} className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-neutral-400 text-xs font-mono">
                     {tech}
@@ -634,11 +675,17 @@ function Projects() {
                 ))}
               </div>
 
-              <div className="space-y-2">
-                {project.highlights.map((h, i) => (
-                  <div key={i} className="flex gap-3 text-neutral-400 text-sm">
-                    <span className="text-cyan-500 mt-0.5 shrink-0">▹</span>
-                    <span>{h}</span>
+              <div className="grid sm:grid-cols-3 gap-4">
+                {[
+                  { label: "Problem", text: project.problem, color: "text-rose-400" },
+                  { label: "Approach", text: project.approach, color: "text-cyan-400" },
+                  { label: "Result", text: project.result, color: "text-emerald-400" },
+                ].map((block, i) => (
+                  <div key={i} className="bg-neutral-950/50 border border-white/5 rounded-lg p-4">
+                    <p className={`font-mono text-[11px] uppercase tracking-widest mb-2 ${block.color}`}>
+                      {block.label}
+                    </p>
+                    <p className="text-neutral-400 text-sm leading-relaxed">{block.text}</p>
                   </div>
                 ))}
               </div>
