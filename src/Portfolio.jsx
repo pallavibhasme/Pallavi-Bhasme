@@ -471,7 +471,7 @@ function Experience() {
                   ))}
                 </div>
 
-                <ArchitectureDiagram />
+                {/* <ArchitectureDiagram /> */}
               </div>
             </div>
 
