@@ -98,48 +98,6 @@ function Navbar() {
   );
 }
 
-// ── Hero signature element: a terminal-style service status panel ──
-function ServiceStatusPanel() {
-  const services = [
-    { name: "auth-service", endpoint: "POST /api/auth/login", latency: "42ms" },
-    { name: "consumer-service", endpoint: "GET /api/consumer/profile", latency: "38ms" },
-    { name: "vehicle-service", endpoint: "PUT /api/vehicle/track", latency: "55ms" },
-  ];
-
-  return (
-    <div className="max-w-xl mx-auto mt-14 text-left bg-neutral-900/70 border border-white/10 rounded-xl backdrop-blur-sm overflow-hidden font-mono text-sm shadow-2xl shadow-black/40">
-      <div className="flex items-center gap-2 px-5 py-3 border-b border-white/10 bg-white/[0.03]">
-        <span className="w-2.5 h-2.5 rounded-full bg-red-500/60"></span>
-        <span className="w-2.5 h-2.5 rounded-full bg-amber-500/60"></span>
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/60"></span>
-        <span className="ml-3 text-neutral-500 text-xs">system-status.log</span>
-      </div>
-      <div className="divide-y divide-white/5">
-        {services.map((s, i) => (
-          <div
-            key={i}
-            className="flex items-center justify-between px-5 py-3 gap-4"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="text-neutral-300 truncate">{s.name}</span>
-            </div>
-            <span className="text-neutral-500 text-xs hidden sm:inline truncate">
-              {s.endpoint}
-            </span>
-            <span className="text-emerald-400 text-xs shrink-0">
-              {s.latency}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 // ── Hero ──────────────────────────────────────────────
 function Hero() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -219,8 +177,6 @@ function Hero() {
           with additional experience across
           <span className="text-cyan-400 font-medium"> Node.js and React</span>.
         </p>
-
-        <ServiceStatusPanel />
 
         <div className="flex flex-wrap justify-center gap-4 mt-12">
           <a
