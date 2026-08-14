@@ -30,12 +30,6 @@ function GlobalStyles() {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
       }
-      @keyframes pulseDot {
-        0% { opacity: 0; transform: scale(0.6); }
-        30% { opacity: 1; transform: scale(1); }
-        70% { opacity: 1; transform: scale(1); }
-        100% { opacity: 0; transform: scale(0.6); }
-      }
       .animate-fadeInUp { animation: fadeInUp 0.9s ease-out forwards; }
       .cursor-blink { animation: blink 1s step-end infinite; }
       @media (prefers-reduced-motion: reduce) {
@@ -176,7 +170,7 @@ function Hero() {
   }, [typedText, isDeleting, currentRoleIndex]);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-neutral-950">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0 opacity-40"
         style={{
@@ -275,7 +269,7 @@ function About() {
   ];
 
   return (
-    <section id="about" ref={containerRef} className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section id="about" ref={containerRef} className="py-28 md:py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-28">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -411,7 +405,7 @@ function About() {
 // ── Experience ──────────────────────────────────────────────
 function Experience() {
   return (
-    <section className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section className="py-28 md:py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-16">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -495,7 +489,7 @@ function Experience() {
 // ── Education ──────────────────────────────────────────────
 function Education() {
   return (
-    <section className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section className="py-28 md:py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-16">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -570,7 +564,7 @@ function Projects() {
   ];
 
   return (
-    <section id="work" ref={containerRef} className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section id="work" ref={containerRef} className="py-28 md:py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-16">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -679,7 +673,7 @@ function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section id="contact" className="py-28 md:py-32 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -740,7 +734,7 @@ function Contact() {
 // ── Footer ──────────────────────────────────────────────
 function Footer() {
   return (
-    <footer className="py-10 bg-neutral-950 border-t border-white/10">
+    <footer className="py-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-3">
@@ -777,7 +771,18 @@ function Footer() {
 // ── Main App ──────────────────────────────────────────────
 export default function App() {
   return (
-    <div className="min-h-screen bg-neutral-950">
+    <div
+      className="min-h-screen"
+      style={{
+        backgroundColor: "#0a0a0a",
+        backgroundImage:
+          "radial-gradient(circle at 15% 20%, rgba(244, 63, 94, 0.18), transparent 40%)," +
+          "radial-gradient(circle at 85% 15%, rgba(34, 211, 238, 0.16), transparent 45%)," +
+          "radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.12), transparent 50%)",
+        backgroundAttachment: "fixed",
+        backgroundSize: "cover",
+      }}
+    >
       <GlobalStyles />
       <Navbar />
       <Hero />
