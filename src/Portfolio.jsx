@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Github,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
   ExternalLink,
   ArrowUpRight,
   Terminal,
@@ -12,28 +11,72 @@ import {
   Database,
   Cloud,
   Sparkles,
-  Moon,
-  Sun,
+  GraduationCap,
+  Award,
 } from "lucide-react";
 
-// Custom CSS for animation + reduced-motion support
-const style = document.createElement("style");
-style.textContent = `
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes blink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0; }
-  }
-  .animate-fadeInUp { animation: fadeInUp 0.9s ease-out forwards; }
-  .cursor-blink { animation: blink 1s step-end infinite; }
-  @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-  }
-`;
-document.head.appendChild(style);
+// ── One-time global styles (mounted once, guarded against duplicates) ──
+function GlobalStyles() {
+  useEffect(() => {
+    if (document.getElementById("portfolio-global-styles")) return;
+    const style = document.createElement("style");
+    style.id = "portfolio-global-styles";
+    style.textContent = `
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes pulseDot {
+        0% { opacity: 0; transform: scale(0.6); }
+        30% { opacity: 1; transform: scale(1); }
+        70% { opacity: 1; transform: scale(1); }
+        100% { opacity: 0; transform: scale(0.6); }
+      }
+      .animate-fadeInUp { animation: fadeInUp 0.9s ease-out forwards; }
+      .cursor-blink { animation: blink 1s step-end infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      }
+    `;
+    document.head.appendChild(style);
+    // Intentionally not removed on unmount: this is a page-level singleton,
+    // and multiple mounts should never create duplicate <style> tags.
+  }, []);
+  return null;
+}
+
+// ── Shared scroll-reveal hook (replaces duplicated observer logic) ──
+function useRevealOnScroll(containerRef, selector) {
+  const [visible, setVisible] = useState([]);
+
+  useEffect(() => {
+    const root = containerRef.current;
+    if (!root) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = parseInt(entry.target.dataset.index, 10);
+            setVisible((prev) => (prev.includes(index) ? prev : [...prev, index]));
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const cards = root.querySelectorAll(selector);
+    cards.forEach((card) => observer.observe(card));
+    return () => observer.disconnect();
+  }, [containerRef, selector]);
+
+  return visible;
+}
 
 // ── Navbar ──────────────────────────────────────────────
 function Navbar() {
@@ -41,7 +84,7 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -67,22 +110,13 @@ function Navbar() {
           </div>
 
           <div className="flex items-center gap-8">
-            <a
-              href="#work"
-              className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block"
-            >
+            <a href="#work" className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block">
               work
             </a>
-            <a
-              href="#about"
-              className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block"
-            >
+            <a href="#about" className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block">
               about
             </a>
-            <a
-              href="#contact"
-              className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block"
-            >
+            <a href="#contact" className="text-neutral-400 hover:text-rose-400 transition-colors text-sm font-mono hidden md:block">
               contact
             </a>
             <a
@@ -108,15 +142,13 @@ function Hero() {
   const roles = [
     "Java Backend Developer",
     "Spring Boot Engineer",
-    "Microservices Developer",
-    "REST API Specialist",
+    "Nodejs Developer",
+    "REST API Developer",
   ];
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
+    const handleMouseMove = (e) => setMousePosition({ x: e.clientX, y: e.clientY });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
@@ -140,6 +172,7 @@ function Hero() {
     }, typingSpeed);
 
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typedText, isDeleting, currentRoleIndex]);
 
   return (
@@ -184,10 +217,7 @@ function Hero() {
             className="group px-7 py-3.5 bg-rose-400 text-neutral-950 rounded-lg font-semibold hover:bg-rose-300 transition-all flex items-center gap-2 shadow-lg shadow-rose-500/10"
           >
             Let's Talk
-            <ArrowUpRight
-              size={18}
-              className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-            />
+            <ArrowUpRight size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </a>
           <a
             href="#work"
@@ -198,26 +228,13 @@ function Hero() {
         </div>
 
         <div className="flex justify-center items-center gap-4 mt-10">
-          <a
-            href="https://github.com/pallavibhasme"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all"
-          >
+          <a href="https://github.com/pallavibhasme" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Github size={20} className="text-neutral-300" />
           </a>
-          <a
-            href="https://linkedin.com/in/pallavi-bhasme-653bb8201"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all"
-          >
+          <a href="https://linkedin.com/in/pallavi-bhasme-653bb8201" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Linkedin size={20} className="text-neutral-300" />
           </a>
-          <a
-            href="mailto:pallavibhasme13@gmail.com"
-            className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all"
-          >
+          <a href="mailto:pallavibhasme13@gmail.com" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Mail size={20} className="text-neutral-300" />
           </a>
         </div>
@@ -232,25 +249,9 @@ function Hero() {
 
 // ── About ──────────────────────────────────────────────
 function About() {
-  const [visibleCards, setVisibleCards] = useState([]);
+  const containerRef = useRef(null);
+  const visibleCards = useRevealOnScroll(containerRef, ".skill-card");
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index);
-            setVisibleCards((prev) => [...new Set([...prev, index])]);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const cards = document.querySelectorAll(".skill-card");
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
 
   const copyEmail = () => {
     navigator.clipboard.writeText("pallavibhasme13@gmail.com");
@@ -274,7 +275,7 @@ function About() {
   ];
 
   return (
-    <section id="about" className="py-28 md:py-32 bg-neutral-950">
+    <section id="about" ref={containerRef} className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-28">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -288,9 +289,7 @@ function About() {
             <div className="space-y-6">
               <p className="text-xl text-neutral-300 leading-relaxed">
                 Hi, I'm Pallavi — a{" "}
-                <span className="text-rose-400 font-semibold">
-                  Java Backend Developer
-                </span>{" "}
+                <span className="text-rose-400 font-semibold">Java Backend Developer</span>{" "}
                 with 2 years of experience building backend services, REST
                 APIs, and microservices using Java, Spring Boot, and Spring
                 Security.
@@ -298,18 +297,13 @@ function About() {
 
               <p className="text-lg text-neutral-400 leading-relaxed">
                 I work on business-critical workflows, integrating{" "}
-                <span className="text-cyan-400 font-semibold">
-                  MySQL and MongoDB
-                </span>{" "}
+                <span className="text-cyan-400 font-semibold">MySQL and MongoDB</span>{" "}
                 databases, implementing JWT authentication and Role-Based
                 Access Control, and optimizing SQL queries. I also bring
                 experience with{" "}
-                <span className="text-cyan-400 font-semibold">
-                  Node.js, Express.js, and React.js
-                </span>{" "}
+                <span className="text-cyan-400 font-semibold">Node.js, Express.js, and React.js</span>{" "}
                 from earlier full-stack and freelance work, and have deployed
-                projects on{" "}
-                <span className="text-cyan-400 font-semibold">AWS</span>.
+                projects on <span className="text-cyan-400 font-semibold">AWS</span>.
               </p>
 
               <p className="text-lg text-neutral-400 leading-relaxed">
@@ -389,9 +383,7 @@ function About() {
               key={index}
               data-index={index}
               className={`skill-card group p-7 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-rose-400/30 transition-all duration-500 ${
-                visibleCards.includes(index)
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-8"
+                visibleCards.includes(index) ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
               }`}
               style={{ transition: `all 0.6s ease-out ${index * 0.08}s` }}
             >
@@ -399,16 +391,11 @@ function About() {
                 <div className="p-2.5 bg-gradient-to-br from-rose-400/20 to-cyan-500/20 rounded-lg">
                   <skill.icon size={20} className="text-rose-400" />
                 </div>
-                <h4 className="text-lg font-bold text-neutral-100">
-                  {skill.category}
-                </h4>
+                <h4 className="text-lg font-bold text-neutral-100">{skill.category}</h4>
               </div>
               <div className="flex flex-wrap gap-2">
                 {skill.items.map((item, i) => (
-                  <span
-                    key={i}
-                    className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-neutral-400 text-xs font-mono hover:text-cyan-400 hover:border-cyan-400/30 transition-colors"
-                  >
+                  <span key={i} className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-md text-neutral-400 text-xs font-mono hover:text-cyan-400 hover:border-cyan-400/30 transition-colors">
                     {item}
                   </span>
                 ))}
@@ -439,7 +426,6 @@ function Experience() {
           <div className="absolute left-2 top-2 bottom-2 w-px bg-white/10"></div>
 
           <div className="space-y-10">
-            {/* Current Role */}
             <div className="relative">
               <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-rose-400 ring-4 ring-neutral-950"></span>
               <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-rose-400/30 transition-all duration-500">
@@ -470,12 +456,9 @@ function Experience() {
                     </p>
                   ))}
                 </div>
-
-                {/* <ArchitectureDiagram /> */}
               </div>
             </div>
 
-            {/* Previous Role */}
             <div className="relative">
               <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-cyan-400 ring-4 ring-neutral-950"></span>
               <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-cyan-400/30 transition-all duration-500">
@@ -483,9 +466,7 @@ function Experience() {
                   <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
                     Backend Developer Intern
                   </h4>
-                  <p className="text-lg text-cyan-400 mb-1 font-medium">
-                    Netbugs Solutions & Services LLP
-                  </p>
+                  <p className="text-lg text-cyan-400 mb-1 font-medium">Netbugs Solutions & Services LLP</p>
                   <p className="text-neutral-500 text-sm font-mono">Jul 2024 – Dec 2024 · Remote</p>
                 </div>
 
@@ -504,34 +485,55 @@ function Experience() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-            {/* Education */}
-            <div className="relative">
-              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-neutral-500 ring-4 ring-neutral-950"></span>
-              <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
-                <h4 className="text-2xl font-bold text-neutral-100 mb-2">
-                  Bachelor of Engineering
-                </h4>
-                <p className="text-lg text-cyan-400 mb-1 font-medium">Information Technology</p>
-                <p className="text-neutral-400">Nagpur Institute of Technology</p>
-                <p className="text-neutral-500 text-sm font-mono mt-1">Graduated 2023</p>
+// ── Education ──────────────────────────────────────────────
+function Education() {
+  return (
+    <section className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+        <div className="mb-16">
+          <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
+            <span className="text-cyan-500">//</span> foundation
+          </h2>
+          <h3 className="text-4xl md:text-6xl font-bold text-neutral-100">
+            Education & Certifications
+          </h3>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 bg-gradient-to-br from-rose-400/20 to-cyan-500/20 rounded-lg">
+                <GraduationCap size={20} className="text-rose-400" />
               </div>
+              <h4 className="text-lg font-bold text-neutral-100">Education</h4>
             </div>
+            <p className="text-xl font-bold text-neutral-100 mb-1">Bachelor of Engineering</p>
+            <p className="text-cyan-400 font-medium mb-3">Information Technology</p>
+            <p className="text-neutral-400">Nagpur Institute of Technology</p>
+            <p className="text-neutral-500 text-sm font-mono mt-1">Graduated 2023</p>
+          </div>
 
-            {/* Certifications */}
-            <div className="relative">
-              <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-neutral-500 ring-4 ring-neutral-950"></span>
-              <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
-                <h4 className="text-xl font-bold text-neutral-100 mb-5">Certifications</h4>
-                <div className="grid md:grid-cols-2 gap-3">
-                  {["MERN Stack Development — CodeHelp", "Object Oriented Thinking in Python — SP Classes"].map((cert, i) => (
-                    <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-lg border border-white/5">
-                      <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0"></span>
-                      <span className="text-neutral-300 text-sm">{cert}</span>
-                    </div>
-                  ))}
-                </div>
+          <div className="p-8 bg-neutral-900/50 border border-white/10 rounded-2xl">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 bg-gradient-to-br from-rose-400/20 to-cyan-500/20 rounded-lg">
+                <Award size={20} className="text-rose-400" />
               </div>
+              <h4 className="text-lg font-bold text-neutral-100">Certifications</h4>
+            </div>
+            <div className="space-y-3">
+              {["MERN Stack Development — CodeHelp", "Object Oriented Thinking in Python — SP Classes"].map((cert, i) => (
+                <div key={i} className="flex items-center gap-3 p-4 bg-white/5 rounded-lg border border-white/5">
+                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full shrink-0"></span>
+                  <span className="text-neutral-300 text-sm">{cert}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -540,60 +542,10 @@ function Experience() {
   );
 }
 
-// ── Architecture diagram: shows how the goods-transport platform is wired ──
-// function ArchitectureDiagram() {
-//   const nodes = [
-//     { label: "Client App", sub: "Web / Mobile", accent: "border-white/10 text-neutral-300" },
-//     { label: "Auth Service", sub: "JWT · RBAC", accent: "border-rose-400/30 text-rose-300" },
-//     { label: "Core Services", sub: "Consumer · Vehicle", accent: "border-cyan-400/30 text-cyan-300" },
-//     { label: "MySQL", sub: "Data layer", accent: "border-emerald-400/30 text-emerald-300" },
-//   ];
-
-//   return (
-//     <div className="mt-8 pt-8 border-t border-white/10">
-//       <p className="font-mono text-xs text-neutral-500 mb-5">
-//         <span className="text-cyan-500">//</span> how a request flows through the platform
-//       </p>
-//       <div className="flex flex-col md:flex-row items-stretch justify-between gap-2">
-//         {nodes.map((node, i) => (
-//           <React.Fragment key={i}>
-//             <div className={`flex-1 px-4 py-3 rounded-lg bg-neutral-950/60 border ${node.accent} text-center`}>
-//               <p className="font-mono text-sm font-semibold">{node.label}</p>
-//               <p className="font-mono text-[11px] text-neutral-500 mt-1">{node.sub}</p>
-//             </div>
-//             {i < nodes.length - 1 && (
-//               <div className="flex items-center justify-center text-neutral-600 shrink-0 py-1 md:py-0">
-//                 <span className="hidden md:inline text-lg">→</span>
-//                 <span className="md:hidden text-lg">↓</span>
-//               </div>
-//             )}
-//           </React.Fragment>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
 // ── Projects ──────────────────────────────────────────────
 function Projects() {
-  const [visibleProjects, setVisibleProjects] = useState([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = parseInt(entry.target.dataset.index);
-            setVisibleProjects((prev) => [...new Set([...prev, index])]);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    const projectCards = document.querySelectorAll(".project-card");
-    projectCards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
+  const containerRef = useRef(null);
+  const visibleProjects = useRevealOnScroll(containerRef, ".project-card");
 
   const projects = [
     {
@@ -618,7 +570,7 @@ function Projects() {
   ];
 
   return (
-    <section id="work" className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
+    <section id="work" ref={containerRef} className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="mb-16">
           <h2 className="font-mono text-xs uppercase tracking-widest text-neutral-500 mb-4">
@@ -639,9 +591,7 @@ function Projects() {
               key={index}
               data-index={index}
               className={`project-card group relative p-8 md:p-10 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-white/20 transition-all duration-500 ${
-                visibleProjects.includes(index)
-                  ? "opacity-100 translate-x-0"
-                  : "opacity-0 -translate-x-8"
+                visibleProjects.includes(index) ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-8"
               }`}
               style={{ transition: `all 0.7s ease-out ${index * 0.15}s` }}
             >
@@ -650,9 +600,7 @@ function Projects() {
                   <h4 className={`text-2xl md:text-3xl font-bold mb-1 ${project.accent === "amber" ? "text-rose-400" : "text-cyan-400"}`}>
                     {project.title}
                   </h4>
-                  <p className="text-neutral-500 uppercase tracking-wider text-xs font-mono">
-                    {project.category}
-                  </p>
+                  <p className="text-neutral-500 uppercase tracking-wider text-xs font-mono">{project.category}</p>
                 </div>
                 {project.link && (
                   <a
@@ -682,9 +630,7 @@ function Projects() {
                   { label: "Result", text: project.result, color: "text-emerald-400" },
                 ].map((block, i) => (
                   <div key={i} className="bg-neutral-950/50 border border-white/5 rounded-lg p-4">
-                    <p className={`font-mono text-[11px] uppercase tracking-widest mb-2 ${block.color}`}>
-                      {block.label}
-                    </p>
+                    <p className={`font-mono text-[11px] uppercase tracking-widest mb-2 ${block.color}`}>{block.label}</p>
                     <p className="text-neutral-400 text-sm leading-relaxed">{block.text}</p>
                   </div>
                 ))}
@@ -700,33 +646,37 @@ function Projects() {
 // ── Contact ──────────────────────────────────────────────
 function Contact() {
   const [email, setEmail] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
+  const hasTypedRef = useRef(false);
   const fullEmail = "pallavibhasme13@gmail.com";
 
   useEffect(() => {
+    const contactSection = document.getElementById("contact");
+    if (!contactSection) return;
+
+    let intervalId;
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !isTyping) {
-            setIsTyping(true);
+          if (entry.isIntersecting && !hasTypedRef.current) {
+            hasTypedRef.current = true;
             let index = 0;
-            const timer = setInterval(() => {
-              if (index <= fullEmail.length) {
-                setEmail(fullEmail.substring(0, index));
-                index++;
-              } else {
-                clearInterval(timer);
-              }
+            intervalId = setInterval(() => {
+              index++;
+              setEmail(fullEmail.substring(0, index));
+              if (index >= fullEmail.length) clearInterval(intervalId);
             }, 40);
           }
         });
       },
       { threshold: 0.5 }
     );
-    const contactSection = document.getElementById("contact");
-    if (contactSection) observer.observe(contactSection);
-    return () => observer.disconnect();
-  }, [isTyping]);
+    observer.observe(contactSection);
+
+    return () => {
+      observer.disconnect();
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, []);
 
   return (
     <section id="contact" className="py-28 md:py-32 bg-neutral-950 border-t border-white/5">
@@ -828,10 +778,12 @@ function Footer() {
 export default function App() {
   return (
     <div className="min-h-screen bg-neutral-950">
+      <GlobalStyles />
       <Navbar />
       <Hero />
       <About />
       <Experience />
+      <Education />
       <Projects />
       <Contact />
       <Footer />
