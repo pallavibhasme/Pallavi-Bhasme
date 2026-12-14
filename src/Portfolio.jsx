@@ -424,7 +424,7 @@ function Experience() {
             <div className="relative">
               <span className="absolute -left-8 top-8 w-3 h-3 rounded-full bg-rose-400 ring-4 ring-neutral-950"></span>
               <div className="group relative p-8 bg-neutral-900/50 border border-white/10 rounded-2xl hover:border-rose-400/30 transition-all duration-500">
-                <div className="absolute top-8 right-8">
+                <div className="mb-4 md:mb-0 md:absolute md:top-8 md:right-8">
                   <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/30 rounded-full text-emerald-400 text-xs font-mono">
                     ● current
                   </span>
