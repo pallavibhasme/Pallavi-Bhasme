@@ -136,7 +136,7 @@ function Hero() {
   const roles = [
     "Java Backend Developer",
     "Spring Boot Engineer",
-    "Nodejs Developer",
+    "Microservices Developer",
     "REST API Developer",
   ];
 
@@ -225,10 +225,10 @@ function Hero() {
           <a href="https://github.com/pallavibhasme" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Github size={20} className="text-neutral-300" />
           </a>
-          <a href="https://linkedin.com/in/pallavi-bhasme-653bb8201" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
+          <a href="https://www.linkedin.com/in/pallavibhasme-653bb8201/" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Linkedin size={20} className="text-neutral-300" />
           </a>
-          <a href="mailto:pallavibhasme13@gmail.com" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
+          <a href="mailto:pallavibhasme27@gmail.com" className="p-3 bg-white/5 border border-white/10 rounded-full hover:border-rose-400/40 hover:text-rose-400 transition-all">
             <Mail size={20} className="text-neutral-300" />
           </a>
         </div>
@@ -248,22 +248,23 @@ function About() {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
-    navigator.clipboard.writeText("pallavibhasme13@gmail.com");
+    navigator.clipboard.writeText("pallavibhasme27@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const skills = [
-    { category: "Languages", icon: Sparkles, items: ["Java", "JavaScript", "SQL", "C++"] },
-    { category: "Backend", icon: Terminal, items: ["Spring Boot", "Spring Security", "Node.js", "Express.js", "REST APIs", "Microservices", "JWT", "RBAC"] },
-    { category: "Frontend", icon: Code2, items: ["React.js", "HTML5", "CSS3", "Tailwind CSS"] },
-    { category: "Databases", icon: Database, items: ["MySQL", "MongoDB", "Database Design"] },
-    { category: "Cloud & Tools", icon: Cloud, items: ["AWS EC2", "Git", "GitHub", "Postman", "OpenAPI", "IntelliJ IDEA"] },
+    { category: "Languages", icon: Sparkles, items: ["Java", "SQL"] },
+    { category: "Core Java", icon: Code2, items: ["OOP", "Collections Framework", "Exception Handling", "Java 8"] },
+    { category: "Frameworks", icon: Terminal, items: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "Node.js", "Express.js", "React.js", "Tailwind CSS"] },
+    { category: "Backend", icon: Terminal, items: ["REST APIs", "Microservices", "JWT", "Authentication", "Authorization", "RBAC"] },
+    { category: "Databases", icon: Database, items: ["MySQL", "MongoDB"] },
+    { category: "Tools & Cloud", icon: Cloud, items: ["GitHub", "Postman", "Swagger/OpenAPI", "IntelliJ IDEA", "AWS EC2"] },
   ];
 
   const facts = [
     { icon: MapPin, label: "Based in", value: "Nagpur, Maharashtra" },
-    { icon: Terminal, label: "Current role", value: "Full Stack Developer — Backend Focus" },
+    { icon: Terminal, label: "Current role", value: "Java Backend Developer at IBM" },
     { icon: Code2, label: "Specialization", value: "Java & Spring Boot Microservices" },
     { icon: Sparkles, label: "Experience", value: "2 years backend development" },
   ];
@@ -290,14 +291,14 @@ function About() {
               </p>
 
               <p className="text-lg text-neutral-400 leading-relaxed">
-                I work on business-critical workflows, integrating{" "}
+                I design business logic and secure APIs, integrating{" "}
                 <span className="text-cyan-400 font-semibold">MySQL and MongoDB</span>{" "}
                 databases, implementing JWT authentication and Role-Based
-                Access Control, and optimizing SQL queries. I also bring
+                Access Control, and working on SQL optimization. I also bring
                 experience with{" "}
-                <span className="text-cyan-400 font-semibold">Node.js, Express.js, and React.js</span>{" "}
-                from earlier full-stack and freelance work, and have deployed
-                projects on <span className="text-cyan-400 font-semibold">AWS</span>.
+                <span className="text-cyan-400 font-semibold">Node.js, Express.js, and React.js</span>,
+                hands-on knowledge of <span className="text-cyan-400 font-semibold">AWS</span>,
+                and a strong understanding of Agile development.
               </p>
 
               <p className="text-lg text-neutral-400 leading-relaxed">
@@ -431,18 +432,24 @@ function Experience() {
 
                 <div className="mb-6">
                   <h4 className="text-2xl md:text-3xl font-bold text-neutral-100 mb-2">
-                    Full Stack Developer — Backend Focus
+                    Java Backend Developer
                   </h4>
-                  <p className="text-lg text-rose-400 mb-1 font-medium">Quantumforge LLP</p>
-                  <p className="text-neutral-500 text-sm font-mono">Jan 2025 – Present · Pune</p>
+                  <p className="text-lg text-rose-400 mb-1 font-medium">IBM</p>
+                  <p className="text-neutral-500 text-sm font-mono">Jan 2025 – Present</p>
+                  <p className="text-neutral-400 text-sm mt-3">
+                    Project: Goods transportation platform · Java, Spring Boot, Spring Security, Microservices, MySQL, JWT
+                  </p>
                 </div>
 
                 <div className="space-y-2.5 text-neutral-400">
                   {[
-                    "Own REST API development across the platform — 20+ endpoints shipped for auth, consumer, and vehicle workflows.",
-                    "Secured every service with JWT authentication and role-based access control across multiple user roles.",
-                    "Keep OpenAPI/Swagger docs current so frontend and QA can integrate without guesswork.",
-                    "First responder on backend bugs — debug, patch, and ship fixes through to production.",
+                    "Develop and maintain REST APIs across the Authentication, Consumer and Vehicle microservices.",
+                    "Implement business logic and database operations using Spring Boot, Spring Data JPA, Hibernate and MySQL.",
+                    "Implement OTP-based authentication with short-lived JWT access tokens and rotating refresh tokens stored as SHA-256 hashes.",
+                    "Build quotation and bidding workflows with trip status tracking from pending quotes to completion.",
+                    "Develop driver invitation links and role-based access for Consumer, Transporter, Driver and Admin users.",
+                    "Build the frontend with React.js and Tailwind CSS and integrate it with backend REST APIs.",
+                    "Test APIs with Postman, document them with Swagger/OpenAPI and debug issues with the team.",
                   ].map((line, i) => (
                     <p key={i} className="flex gap-3">
                       <span className="text-cyan-500 mt-1 shrink-0">▹</span>
@@ -466,10 +473,9 @@ function Experience() {
 
                 <div className="space-y-2.5 text-neutral-400">
                   {[
-                    "Built and maintained 30+ REST APIs using Node.js, Express.js, and MySQL for an AI-powered interview preparation platform.",
-                    "Implemented JWT authentication, CRUD operations, and RBAC to secure application workflows and manage role-based access.",
-                    "Optimized SQL queries and backend logic to improve API response time and overall application performance.",
-                    "Integrated REST APIs with frontend workflows and collaborated with developers to deliver backend features.",
+                    "Developed and maintained 30+ REST APIs using Node.js, Express.js and MySQL for an AI-powered interview preparation platform.",
+                    "Implemented JWT authentication, CRUD operations and role-based access control.",
+                    "Integrated backend APIs with frontend workflows and took part in debugging and testing.",
                   ].map((line, i) => (
                     <p key={i} className="flex gap-3">
                       <span className="text-cyan-500 mt-1 shrink-0">▹</span>
@@ -545,21 +551,12 @@ function Projects() {
     {
       title: "StudyNotion",
       category: "MERN EdTech Platform",
-      tech: ["Node.js", "Express.js", "MongoDB", "React.js"],
-      problem: "Students needed one place to discover, buy, and track courses — instructors needed a way to manage them.",
-      approach: "Built REST APIs for course CRUD, enrollment, and progress tracking, layered with JWT auth across three roles: student, instructor, and admin.",
-      result: "A working EdTech platform end-to-end, from database schema through to the React frontend.",
+      tech: ["MongoDB", "Express.js", "React.js", "Node.js"],
+      problem: "An EdTech platform needs course management and secure, role-aware access for its users.",
+      approach: "Developed REST APIs and workflows for course management and user authentication.",
+      result: "Implemented role-based authorization and integrated the backend with the React frontend.",
       link: "https://github.com/pallavibhasme/StudyNotion_",
       accent: "amber",
-    },
-    {
-      title: "IT Precision",
-      category: "Client Portfolio Website",
-      tech: ["React.js", "AWS", "SSL/HTTPS"],
-      problem: "A client needed a fast, professional web presence without ongoing infrastructure headaches.",
-      approach: "Built the site in React with reusable components, then deployed it on AWS and configured SSL/HTTPS from scratch.",
-      result: "A production site running on client-managed infrastructure with proper certificate-based security.",
-      accent: "teal",
     },
   ];
 
@@ -571,11 +568,11 @@ function Projects() {
             <span className="text-cyan-500">//</span> portfolio
           </h2>
           <h3 className="text-4xl md:text-6xl font-bold text-neutral-100 mb-6">
-            Featured Projects
+            Featured Project
           </h3>
           <p className="text-lg text-neutral-400 max-w-3xl">
-            A showcase of recent work spanning full-stack development, cloud
-            deployment, and modern web technologies.
+            Full-stack work with REST APIs, authentication, and role-based
+            authorization.
           </p>
         </div>
 
@@ -621,7 +618,7 @@ function Projects() {
                 {[
                   { label: "Problem", text: project.problem, color: "text-rose-400" },
                   { label: "Approach", text: project.approach, color: "text-cyan-400" },
-                  { label: "Result", text: project.result, color: "text-emerald-400" },
+                  { label: "Highlights", text: project.result, color: "text-emerald-400" },
                 ].map((block, i) => (
                   <div key={i} className="bg-neutral-950/50 border border-white/5 rounded-lg p-4">
                     <p className={`font-mono text-[11px] uppercase tracking-widest mb-2 ${block.color}`}>{block.label}</p>
@@ -641,7 +638,7 @@ function Projects() {
 function Contact() {
   const [email, setEmail] = useState("");
   const hasTypedRef = useRef(false);
-  const fullEmail = "pallavibhasme13@gmail.com";
+  const fullEmail = "pallavibhasme27@gmail.com";
 
   useEffect(() => {
     const contactSection = document.getElementById("contact");
@@ -696,7 +693,7 @@ function Contact() {
 
           <div className="flex flex-wrap justify-center gap-4 mb-14">
             <a
-              href="mailto:pallavibhasme13@gmail.com"
+              href="mailto:pallavibhasme27@gmail.com"
               className="group px-8 py-4 bg-rose-400 text-neutral-950 rounded-lg font-semibold hover:bg-rose-300 transition-all flex items-center gap-3"
             >
               Start a Conversation
@@ -705,17 +702,17 @@ function Contact() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-4 mb-10">
-            <a href="mailto:pallavibhasme13@gmail.com" className="p-6 bg-neutral-900/50 border border-white/10 rounded-xl hover:border-rose-400/30 transition-all">
+            <a href="mailto:pallavibhasme27@gmail.com" className="p-6 bg-neutral-900/50 border border-white/10 rounded-xl hover:border-rose-400/30 transition-all">
               <Mail size={24} className="text-rose-400 mb-3 mx-auto" />
               <h4 className="text-neutral-100 font-semibold mb-1 text-sm">Email</h4>
-              <p className="text-neutral-500 text-xs">pallavibhasme13@gmail.com</p>
+              <p className="text-neutral-500 text-xs">pallavibhasme27@gmail.com</p>
             </a>
             <a href="https://github.com/pallavibhasme" target="_blank" rel="noopener noreferrer" className="p-6 bg-neutral-900/50 border border-white/10 rounded-xl hover:border-cyan-400/30 transition-all">
               <Github size={24} className="text-cyan-400 mb-3 mx-auto" />
               <h4 className="text-neutral-100 font-semibold mb-1 text-sm">GitHub</h4>
               <p className="text-neutral-500 text-xs">@pallavibhasme</p>
             </a>
-            <a href="https://linkedin.com/in/pallavi-bhasme-653bb8201" target="_blank" rel="noopener noreferrer" className="p-6 bg-neutral-900/50 border border-white/10 rounded-xl hover:border-rose-400/30 transition-all">
+            <a href="https://www.linkedin.com/in/pallavibhasme-653bb8201/" target="_blank" rel="noopener noreferrer" className="p-6 bg-neutral-900/50 border border-white/10 rounded-xl hover:border-rose-400/30 transition-all">
               <Linkedin size={24} className="text-rose-400 mb-3 mx-auto" />
               <h4 className="text-neutral-100 font-semibold mb-1 text-sm">LinkedIn</h4>
               <p className="text-neutral-500 text-xs">Pallavi Bhasme</p>
@@ -751,10 +748,10 @@ function Footer() {
             <a href="https://github.com/pallavibhasme" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <Github size={18} className="text-neutral-400" />
             </a>
-            <a href="https://linkedin.com/in/pallavi-bhasme-653bb8201" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+            <a href="https://www.linkedin.com/in/pallavibhasme-653bb8201/" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <Linkedin size={18} className="text-neutral-400" />
             </a>
-            <a href="mailto:pallavibhasme13@gmail.com" className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
+            <a href="mailto:pallavibhasme27@gmail.com" className="p-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors">
               <Mail size={18} className="text-neutral-400" />
             </a>
           </div>
